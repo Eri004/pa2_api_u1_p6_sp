@@ -20,8 +20,8 @@ public class Main {
 
         @Override
         public int run(String... args) throws Exception {
-            //PedidoService pedidoService = new PedidoService();
-        Pedido pedido = new Pedido("Laptop", "Erick Pazmiño", 1200.00, "erick.pazmino@example.com");
+            
+        Pedido pedido = new Pedido("Laptop", "Erick Pazmiño", 1200.00, "erick.pazmino@example.com", "0998765432");
         this.pedidoService.registrar(pedido);
             return 0;
         }

@@ -1,11 +1,16 @@
 package uce.edu.ec.api.bodega;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Default;
+
 
 @ApplicationScoped
-public class NotificadorMail {
-    public void enviar(String correo, String mensaje) {
-        System.out.println("Enviando correo a: " + correo);
+@Default
+public class NotificadorMail implements Notificador {
+
+    @Override
+    public void enviar(Pedido pedido, String mensaje) {
+        System.out.println("Enviando correo a: " + pedido.getCorreo());
         System.out.println("Mensaje: " + mensaje);
     }
 }

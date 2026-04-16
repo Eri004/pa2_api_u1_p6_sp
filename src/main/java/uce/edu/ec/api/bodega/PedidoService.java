@@ -1,5 +1,6 @@
 package uce.edu.ec.api.bodega;
 
+import io.quarkus.arc.Unremovable;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 

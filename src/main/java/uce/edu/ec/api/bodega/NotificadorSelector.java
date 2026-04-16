@@ -10,12 +10,20 @@ public class NotificadorSelector {
     private NotificadorMail notificadorMail;
     @Inject
     private NotificadorSMS notificadorSMS;
+    @Inject
+    private NotificadorWhatsapp notificadorWhatsapp;
 
     public Notificador seleccionar (double total) {
         if (total > 100) {
             //MAIL
             return notificadorMail;
-        } else {
+         
+       
+        }else if(total < 50){
+            //WHATSAPP
+            return notificadorWhatsapp;
+        }
+         else {
             //SMS
             return notificadorSMS;  
         }

@@ -1,8 +1,9 @@
-package uce.edu.ec.api.bodega;
+package uce.edu.ec.api.bodega.modelo;
 
 public class Pedido {
     private String producto;
     private String cliente;
+    private String destino; 
     private double total;
     private String correo;
     private String telefono;
@@ -11,13 +12,16 @@ public class Pedido {
     
     }
 
-    public Pedido(String producto, String cliente, double total,
+    public Pedido(String producto, String cliente,String destino, double total,
          String correo,String telefono) {
         this.producto = producto;
         this.cliente = cliente;
+        this.destino = destino;
         this.total = total;
         this.correo = correo;
         this.telefono = telefono;
+        this.destino = destino;
+
     }
 
     //etters y setters generados por el increible autor
@@ -61,4 +65,12 @@ public class Pedido {
         this.telefono = telefono;
     }
 
+        public String getDestino() {
+            return destino;
+        }
+
+        public void setDestino(String destino) {
+            this.destino = destino;
+        }   
+        
 }

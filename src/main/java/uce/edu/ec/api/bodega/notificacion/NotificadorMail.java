@@ -1,7 +1,8 @@
-package uce.edu.ec.api.bodega;
+package uce.edu.ec.api.bodega.notificacion;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Default;
+import uce.edu.ec.api.bodega.modelo.Pedido;
 
 
 @ApplicationScoped

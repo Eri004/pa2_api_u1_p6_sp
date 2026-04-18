@@ -1,4 +1,4 @@
-package uce.edu.ec.api.bodega;
+package uce.edu.ec.api.bodega.notificacion;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 

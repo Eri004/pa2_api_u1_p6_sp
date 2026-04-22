@@ -13,18 +13,23 @@ public class MainEmpresa {
 
     public static class StockApp implements QuarkusApplication {
 
-        @Inject 
-        InventarioService inventarioService;
+        @Inject
+        private ClaseIntermedia claseIntermedia;
 
         @Override
         public int run(String... args) throws Exception {
             
-            // Este es el main de la empresa, donde se procesan las entradas de productos
-            Producto prodLow = new Producto("SKU123", "Mouse Gamer Razer", 3);
-            Producto prodHigh = new Producto("SKU456", "Teclado Logitech Bluetooth k380 ", 10);
-        
-            inventarioService.procesarEntrada(prodLow);
-            inventarioService.procesarEntrada(prodHigh);
+            Producto producto = new Producto("SKU123", "Laptop", 10, 1000.00);
+
+            Producto producto2 = new Producto("SKU456", "Smartphone", 20, 500.00);
+            
+            claseIntermedia.procesarProducto(producto);
+            claseIntermedia.procesarProducto(producto2);
+
+            claseIntermedia.obtenerTotalOperaciones();
+
+            claseIntermedia.listarProductos();
+
             return 0;
 
         }

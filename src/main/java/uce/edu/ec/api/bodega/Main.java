@@ -10,6 +10,9 @@ import uce.edu.ec.api.bodega.Ambitos.AmbitoInject;
 import uce.edu.ec.api.bodega.Ambitos.AmbitoRequest;
 import uce.edu.ec.api.bodega.Ambitos.AmbitoSingleton;
 import uce.edu.ec.api.bodega.Ambitos.ClaseIntermedia;
+import uce.edu.ec.api.bodega.modelo.Venta;
+import uce.edu.ec.api.bodega.modelo.EstadisticaVentasGlobales;
+import uce.edu.ec.api.bodega.service.ProcesadorVentaService;
 
 
 @QuarkusMain
@@ -22,52 +25,25 @@ public class Main {
     public static class App implements QuarkusApplication {
         
         @Inject
-        private AmbitoAplicacion ambitoAplicacion;
-
-        @Inject
-        private ClaseIntermedia claseIntermedia;
-
-        // @Inject
-        // private AmbitoRequest ambitoRequest;
-
-        @Inject
-        private AmbitoInject ambitoInject;
-
-        @Inject
-        private AmbitoSingleton ambitoSingleton;
+        private ProcesadorVentaService procesadorVentaService;
+        
+       @Inject
+       private EstadisticaVentasGlobales estadisticaVentasGlobales;
        
         @Override
         public int run(String... args) throws Exception {
-           
-            //ApplicationScoped
-                System.out.println( "//////AMBITO APLICACION//////");
-                this.ambitoAplicacion.incrementar();
-                 this.ambitoAplicacion.incrementar();
-                  int valor= this.ambitoAplicacion.incrementar();
-                  System.out.println("Valor del contador: " + valor);
-                  this.claseIntermedia.imprimirObjetoValor(); 
 
-            // RequestScoped
-                // System.out.println( "//////AMBITO REQUEST//////");
-                // System.out.println( this.ambitoRequest.incrementar());
-                // System.out.println( this.ambitoRequest.incrementar());
-                // System.out.println( this.ambitoRequest.incrementar());
+            Venta venta = new Venta("Erick", 100.0);
+            this.procesadorVentaService.procesar(venta);      
+            
+        Venta venta2 = new Venta("Maria", 150.0);
+            this.procesadorVentaService.procesar(venta2);
+
+            Venta venta3 = new Venta("Juan", 200.0);
+            this.procesadorVentaService.procesar(venta3);
 
 
-            //Dependent
-                System.out.println( "//////AMBITO DEPENDENT//////");
-                System.out.println( this.ambitoInject.incrementar());
-                System.out.println( this.ambitoInject.incrementar());
-                System.out.println( this.ambitoInject.incrementar()); 
-                this.claseIntermedia.imprimirObjetoValorInject();     
-                
-            //Singleton
-                System.out.println( "//////AMBITO SINGLETON//////");
-                 System.out.println( this.ambitoSingleton.incrementar());
-                System.out.println( this.ambitoSingleton.incrementar());
-                System.out.println( this.ambitoSingleton.incrementar());  
-                this.claseIntermedia.imprimirObjetoValorSingleton();  
-                    
+            this.estadisticaVentasGlobales.mostrarEstadisticasGlobales();
 
             return 0;
         }

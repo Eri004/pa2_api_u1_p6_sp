@@ -7,20 +7,16 @@ import uce.edu.ec.api.bodega.modelo.TrackingVenta;
 import uce.edu.ec.api.bodega.modelo.Venta;
 
 @ApplicationScoped
-public class ProcesadorVentaServiceEnlinea {
+public class ProcesadorVentaServiceTiempo {
 
      @Inject
     private EstadisticaVentasGlobales estadisticaVentasGlobales;
     
-    @Inject
-    private TrackingVenta trackingVenta;
-
-    
+   
+    @MedirTiempo
     public void procesar(Venta venta){
-        this.trackingVenta.iniciar();
-
+       
         //inicia el venta
-
         System.out.println("Procesando pedido");
         
             try {
@@ -28,11 +24,24 @@ public class ProcesadorVentaServiceEnlinea {
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-
-        this.trackingVenta.finalizar();
-
         // Registrar venta
-
         this.estadisticaVentasGlobales.registrarVenta(venta.getTotal());
+            System.out.println("Final del pedido");
+    }
+
+    @MedirTiempo
+    public void reprocesar(Venta venta){
+       
+        //inicia el venta
+        System.out.println("Reprocesamiento");
+        
+            try {
+                Thread.sleep(250); // Simula tiempo entre ventas
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        // Registrar venta
+        this.estadisticaVentasGlobales.registrarVenta(venta.getTotal());
+            System.out.println("Final del Reproceso");
 }
 }

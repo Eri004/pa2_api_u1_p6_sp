@@ -18,6 +18,7 @@ public class ProcesadorVentaService {
 
     
     public void procesar(Venta venta){
+       
         this.trackingVenta.iniciar();
 
         //inicia el venta
@@ -35,6 +36,8 @@ public class ProcesadorVentaService {
         // Registrar venta
 
         this.estadisticaVentasGlobales.registrarVenta(venta.getTotal());
+
+     
 
     }
 }

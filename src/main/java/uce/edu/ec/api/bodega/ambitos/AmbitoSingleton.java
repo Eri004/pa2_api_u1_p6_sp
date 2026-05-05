@@ -1,4 +1,4 @@
-package uce.edu.ec.api.bodega.Ambitos;
+package uce.edu.ec.api.bodega.ambitos;
 
 import jakarta.inject.Singleton;
 

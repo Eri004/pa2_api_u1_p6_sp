@@ -31,6 +31,7 @@ public class Main {
         public int run(String... args) throws Exception {
 
             Compra c1= new Compra("Erick", 100.0, 0.0);
+            System.out.println("Subtotal de la compra: " + c1.getSubtotal());
             this.procesadorCompraService.procesar(c1);
 
             

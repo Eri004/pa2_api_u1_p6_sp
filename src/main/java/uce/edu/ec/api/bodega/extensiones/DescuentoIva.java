@@ -1,8 +1,10 @@
 package uce.edu.ec.api.bodega.extensiones;
 
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
+@Priority(0)
 public class DescuentoIva implements Descuento {
 
     @Override
